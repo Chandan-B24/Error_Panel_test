@@ -1,0 +1,26 @@
+{
+  "YPaFrSNcFLKouiEEZfyNB": {
+    "id": "YPaFrSNcFLKouiEEZfyNB",
+    "appId": "lVojhvoHnGqdMNRKOiCsX",
+    "userId": "f579fc58-a1f0-496d-863a-157fecfbc6f7",
+    "name": "path",
+    "enabled": true,
+    "globalVariableType": null,
+    "description": null,
+    "createdBy": "f579fc58-a1f0-496d-863a-157fecfbc6f7",
+    "createdTime": "2026-05-13T04:20:59.680Z",
+    "lastModifiedBy": "f579fc58-a1f0-496d-863a-157fecfbc6f7",
+    "lastModified": "2026-05-13T04:20:59.680Z",
+    "variables": [
+      {
+        "id": "wfNarilzMwfyGTulSxwDP",
+        "name": "path",
+        "type": "string",
+        "defaultValue": "path",
+        "enabled": true
+      }
+    ],
+    "version": "0.0.1",
+    "gitEnabled": true
+  }
+}

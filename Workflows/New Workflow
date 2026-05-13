@@ -1,0 +1,307 @@
+{
+  "folderId": "uOKSpjjtQChmzLQrZjxQQ",
+  "appId": "lVojhvoHnGqdMNRKOiCsX",
+  "id": "oLlFYqdfpmVWPYxfCpbRD",
+  "name": "New Workflow",
+  "type": "ORCHESTRATION",
+  "itemType": "workflow",
+  "version": "0.0.1",
+  "steps": [
+    {
+      "id": "fsxvyjlZkbHnVnhjOdRZa",
+      "stepName": "Response",
+      "stepType": "SIMPLE",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityName": "Response",
+        "activityGroup": "Common",
+        "activityType": "SIMPLE",
+        "name": "Response",
+        "description": "",
+        "stream": false,
+        "streamResource": "ref:{\"id\":\"\",\"name\":\"\"}",
+        "output": "",
+        "activityStatus": "APPROVED",
+        "showHttpFormSelectionPanel": false,
+        "config.name": "Response",
+        "sourceSchemas": [
+          "qgzUWSpIGNpGWPCzxzXhm",
+          "ONhXcFpxapMGbclyciooo"
+        ],
+        "targetSchema": "LktBuIXyZvJKSBrOMSuVe"
+      }
+    },
+    {
+      "id": "kxXUFIhyEgEMYEzqPnuCB",
+      "stepName": "End",
+      "stepType": "END",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityName": "End",
+        "activityGroup": "Common",
+        "activityType": "END",
+        "name": "End",
+        "config.name": "End",
+        "sourceSchemas": [
+          "qgzUWSpIGNpGWPCzxzXhm",
+          "ONhXcFpxapMGbclyciooo",
+          "fsxvyjlZkbHnVnhjOdRZa"
+        ],
+        "targetSchema": "sHokPcwRKRSAnmJlxssYl"
+      }
+    },
+    {
+      "id": "ONhXcFpxapMGbclyciooo",
+      "stepName": "ListABSFile",
+      "stepType": "SIMPLE",
+      "icon": "",
+      "indicator": "\"null\"",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityName": "ListABSFile",
+        "activityGroup": "AzureStorage",
+        "activityType": "SIMPLE",
+        "name": "ListABSFile",
+        "description": "",
+        "vfsConnection": "ref:{\"id\":\"lVojhvoHnGqdMNRKOiCsX/RHpesmywsVXqpGRZOPRTt\",\"name\":\"/Resources/ABSConnection\"}",
+        "authContext": "",
+        "workingDirectory": "",
+        "filePath": "",
+        "prefix": "",
+        "sortBy": "Name",
+        "maxResults": 100,
+        "descending": false,
+        "output": "",
+        "isCustomType": true,
+        "templateOfActivity": "ListFile",
+        "templateOfGroup": "File",
+        "activityStatus": "APPROVED",
+        "config.name": "ListABSFile",
+        "sourceSchemas": [
+          "qgzUWSpIGNpGWPCzxzXhm"
+        ]
+      }
+    },
+    {
+      "id": "qgzUWSpIGNpGWPCzxzXhm",
+      "stepName": "RESTService",
+      "stepType": "EVENT_SOURCE",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityName": "RESTService",
+        "activityGroup": "HTTP",
+        "activityType": "EVENT_SOURCE",
+        "queryParams": [],
+        "pathParams": [
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "path",
+            "type": "text"
+          },
+          {
+            "name": "prefix",
+            "type": "text"
+          }
+        ],
+        "name": "RESTService",
+        "description": "",
+        "path": "/abs/{name}/{path}/{prefix}",
+        "method": [
+          "GET"
+        ],
+        "allowedMediaTypes": [
+          "application/json"
+        ],
+        "headers": [],
+        "output": "",
+        "activityStatus": "APPROVED",
+        "showHttpFormSelectionPanel": false,
+        "config.name": "RESTService",
+        "sourceSchemas": []
+      },
+      "activityCluster": null
+    }
+  ],
+  "transitions": [
+    {
+      "id": "QbrypmAASinEjDCqHQrOd",
+      "from": "fsxvyjlZkbHnVnhjOdRZa",
+      "to": "kxXUFIhyEgEMYEzqPnuCB",
+      "handleMap": {
+        "source": "fsxvyjlZkbHnVnhjOdRZa_2",
+        "target": "kxXUFIhyEgEMYEzqPnuCB_1"
+      },
+      "name": "",
+      "description": "",
+      "type": "DEFAULT",
+      "lineType": "step",
+      "lineColor": "#6C707E"
+    },
+    {
+      "id": "sOykdmruNZIPgEAbnonLH",
+      "from": "ONhXcFpxapMGbclyciooo",
+      "to": "fsxvyjlZkbHnVnhjOdRZa",
+      "handleMap": {
+        "source": "ONhXcFpxapMGbclyciooo_2",
+        "target": "fsxvyjlZkbHnVnhjOdRZa_1"
+      },
+      "name": "",
+      "description": "",
+      "type": "DEFAULT",
+      "lineType": "step",
+      "lineColor": "#6C707E"
+    },
+    {
+      "id": "xhMevVwFLbmTNYJFZyutF",
+      "from": "qgzUWSpIGNpGWPCzxzXhm",
+      "to": "ONhXcFpxapMGbclyciooo",
+      "handleMap": {
+        "source": "qgzUWSpIGNpGWPCzxzXhm_1",
+        "target": "ONhXcFpxapMGbclyciooo_1"
+      },
+      "name": "",
+      "description": "",
+      "type": "DEFAULT",
+      "lineType": "step",
+      "lineColor": "#8c8c8c"
+    }
+  ],
+  "diagram": {
+    "fsxvyjlZkbHnVnhjOdRZa": {
+      "x": 368,
+      "y": 48,
+      "handles": [
+        {
+          "type": "source",
+          "position": "left",
+          "id": "fsxvyjlZkbHnVnhjOdRZa_1"
+        },
+        {
+          "type": "source",
+          "position": "right",
+          "id": "fsxvyjlZkbHnVnhjOdRZa_2"
+        }
+      ],
+      "sourcePosition": "right",
+      "targetPosition": "left"
+    },
+    "kxXUFIhyEgEMYEzqPnuCB": {
+      "x": 532,
+      "y": 48,
+      "handles": [
+        {
+          "type": "source",
+          "position": "left",
+          "id": "kxXUFIhyEgEMYEzqPnuCB_1"
+        }
+      ],
+      "sourcePosition": null,
+      "targetPosition": "left"
+    },
+    "ONhXcFpxapMGbclyciooo": {
+      "x": 176,
+      "y": 48,
+      "handles": [
+        {
+          "position": "left",
+          "type": "source",
+          "id": "ONhXcFpxapMGbclyciooo_1"
+        },
+        {
+          "position": "right",
+          "type": "source",
+          "id": "ONhXcFpxapMGbclyciooo_2"
+        }
+      ],
+      "sourcePosition": "right",
+      "targetPosition": "left"
+    },
+    "qgzUWSpIGNpGWPCzxzXhm": {
+      "x": -48,
+      "y": 48,
+      "handles": [
+        {
+          "type": "source",
+          "position": "right",
+          "id": "qgzUWSpIGNpGWPCzxzXhm_1"
+        }
+      ],
+      "sourcePosition": "right",
+      "targetPosition": null
+    }
+  },
+  "notes": [],
+  "mappings": {
+    "ONhXcFpxapMGbclyciooo": {
+      "metaInfo": {
+        "id": "ONhXcFpxapMGbclyciooo",
+        "versionInfo": {
+          "version": "1.0.0"
+        },
+        "name": "ListABSFile",
+        "description": ""
+      },
+      "mappings": {
+        "ListABSFile": {
+          "containerName": "$.RESTService.pathParams.name",
+          "path": "$.RESTService.pathParams.path",
+          "prefix": "$.RESTService.pathParams.prefix"
+        }
+      },
+      "attributes": {}
+    },
+    "fsxvyjlZkbHnVnhjOdRZa": {
+      "metaInfo": {
+        "id": "fsxvyjlZkbHnVnhjOdRZa",
+        "versionInfo": {
+          "version": "1.0.0"
+        },
+        "name": "Response",
+        "description": "This activity is for Response."
+      },
+      "mappings": {
+        "Response": {
+          "body": {
+            "name": "$.RESTService.pathParams.name",
+            "path": "$.RESTService.pathParams.path",
+            "params": "$.RESTService.pathParams.prefix"
+          }
+        }
+      },
+      "attributes": {}
+    },
+    "kxXUFIhyEgEMYEzqPnuCB": {
+      "metaInfo": {
+        "id": "kxXUFIhyEgEMYEzqPnuCB",
+        "versionInfo": {
+          "version": "1.0.0"
+        },
+        "name": "End",
+        "description": ""
+      },
+      "mappings": {
+        "End": {
+          "end": "$.gv.path.path"
+        }
+      },
+      "attributes": {}
+    }
+  },
+  "config": {
+    "name": "New Workflow"
+  },
+  "workflowName": "New Workflow"
+}

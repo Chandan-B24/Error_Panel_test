@@ -1,0 +1,111 @@
+{
+  "folderId": "uOKSpjjtQChmzLQrZjxQQ",
+  "appId": "lVojhvoHnGqdMNRKOiCsX",
+  "id": "VUOaiFcoKAHHDfNGyVMjm",
+  "name": "New Workflow_1",
+  "type": "ORCHESTRATION",
+  "itemType": "workflow",
+  "version": "0.0.1",
+  "steps": [
+    {
+      "id": "kvJHRXJVIcVYdsmLyaKOv",
+      "stepName": "End",
+      "stepType": "END",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityType": "END",
+        "activityName": "End",
+        "activityGroup": "Common",
+        "name": "End",
+        "config.name": "End",
+        "sourceSchemas": [
+          "ZYoiEwXTtrtiVmlIuLcNA"
+        ]
+      }
+    },
+    {
+      "id": "ZYoiEwXTtrtiVmlIuLcNA",
+      "stepName": "ReceiveMessage",
+      "stepType": "EVENT_SOURCE",
+      "icon": "",
+      "indicator": "",
+      "description": "",
+      "deletable": true,
+      "config": {
+        "activityName": "ReceiveMessage",
+        "activityGroup": "IntegrationPatterns",
+        "activityType": "EVENT_SOURCE",
+        "name": "ReceiveMessage",
+        "description": "",
+        "destinationType": "QUEUE",
+        "queueName": "NewChannel",
+        "autoAcknowledge": false,
+        "onError": "Discard",
+        "redeliveryAttempts": 1,
+        "maxMessageRate": 100,
+        "maxOutstandingMessages": 10,
+        "maxFailedMessages": 5,
+        "resetTimeout": 60,
+        "properties": [],
+        "output": "",
+        "activityStatus": "APPROVED",
+        "config.name": "ReceiveMessage",
+        "sourceSchemas": []
+      },
+      "activityCluster": null
+    }
+  ],
+  "transitions": [
+    {
+      "id": "initialEdge",
+      "from": "ZYoiEwXTtrtiVmlIuLcNA",
+      "to": "kvJHRXJVIcVYdsmLyaKOv",
+      "handleMap": {
+        "source": "ZYoiEwXTtrtiVmlIuLcNA_1",
+        "target": "kvJHRXJVIcVYdsmLyaKOv_1"
+      },
+      "name": "",
+      "description": "",
+      "type": "DEFAULT",
+      "lineType": "step",
+      "lineColor": "#8c8c8c"
+    }
+  ],
+  "diagram": {
+    "ZYoiEwXTtrtiVmlIuLcNA": {
+      "x": 16,
+      "y": 48,
+      "handles": [
+        {
+          "type": "source",
+          "position": "right",
+          "id": "ZYoiEwXTtrtiVmlIuLcNA_1"
+        }
+      ],
+      "sourcePosition": "right",
+      "targetPosition": null
+    },
+    "kvJHRXJVIcVYdsmLyaKOv": {
+      "x": 592,
+      "y": 48,
+      "handles": [
+        {
+          "type": "source",
+          "position": "left",
+          "id": "kvJHRXJVIcVYdsmLyaKOv_1"
+        }
+      ],
+      "sourcePosition": null,
+      "targetPosition": "left"
+    }
+  },
+  "notes": [],
+  "mappings": {},
+  "config": {
+    "name": "New Workflow"
+  },
+  "workflowName": "New Workflow_1"
+}
